@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import { Mail, MessageSquare } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
+import { Reveal } from "@/components/Reveal";
+import { ContactForm } from "@/components/ContactForm";
+import { siteConfig } from "@/config/site";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: `Contact ${siteConfig.name} — ${siteConfig.expansion}.`,
+  alternates: { canonical: "/contact/" },
+  openGraph: { url: "/contact/", title: `Contact | ${siteConfig.name}` },
+};
+
+export default function ContactPage() {
+  const { email } = siteConfig.contact;
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Contact"
+        title={
+          <>
+            Let&rsquo;s start a <em className="text-gold-gradient">conversation</em>.
+          </>
+        }
+        description="Questions, ideas or collaboration enquiries are all welcome. Send us a message and we will respond as soon as we can."
+      />
+
+      <section className="pb-24 sm:pb-32">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <Reveal className="space-y-5">
+            <div className="glass rounded-3xl p-7">
+              <Mail aria-hidden="true" strokeWidth={1.5} className="h-6 w-6 text-gold" />
+              <h2 className="mt-5 font-display text-2xl text-white">Email</h2>
+              {email ? (
+                <a href={`mailto:${email}`} className="mt-2 inline-block break-all text-slate-300 underline-offset-4 hover:text-gold-300 hover:underline">
+                  {email}
+                </a>
+              ) : (
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  A direct email address will be published here soon. For now, please use the form.
+                </p>
+              )}
+            </div>
+            <div className="glass rounded-3xl p-7">
+              <MessageSquare aria-hidden="true" strokeWidth={1.5} className="h-6 w-6 text-gold" />
+              <h2 className="mt-5 font-display text-2xl text-white">What to expect</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                We read every message. Tell us a little about what you have in mind and we will reply with next steps.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <ContactForm />
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}
