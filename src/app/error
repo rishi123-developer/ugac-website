@@ -1,0 +1,26 @@
+"use client";
+
+import { useEffect } from "react";
+
+export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
+  return (
+    <section className="container-x flex min-h-[80vh] flex-col items-start justify-center pt-24">
+      <p className="eyebrow">Something went wrong</p>
+      <h1 className="mt-6 font-display text-5xl text-white sm:text-7xl">An unexpected error occurred.</h1>
+      <p className="mt-6 max-w-lg text-lg text-slate-400">
+        Please try again. If the problem continues, come back in a little while.
+      </p>
+      <button
+        type="button"
+        onClick={reset}
+        className="mt-10 rounded-full bg-gold px-7 py-3 text-sm font-medium text-ink transition-colors hover:bg-gold-300"
+      >
+        Try again
+      </button>
+    </section>
+  );
+}
