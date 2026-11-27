@@ -1,0 +1,34 @@
+{
+  "name": "ugac-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official website for UGAC — Unicorn Global AI Company",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.43.0",
+    "geist": "^1.9.2",
+    "lucide-react": "^1.82.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "postcss": "^8.5.34",
+    "tailwindcss": "3.4",
+    "typescript": "^6.0.3"
+  }
+}
