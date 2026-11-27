@@ -1,0 +1,109 @@
+import type { Metadata } from "next";
+import { Compass, Globe } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
+import { Reveal } from "@/components/Reveal";
+import { SectionHeading } from "@/components/SectionHeading";
+import { FeatureCard } from "@/components/FeatureCard";
+import { CtaSection } from "@/components/CtaSection";
+import { principles, roadmapPhases } from "@/config/content";
+import { siteConfig } from "@/config/site";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: `About ${siteConfig.name} — ${siteConfig.expansion}: our mission, vision, principles and long-term ambition.`,
+  alternates: { canonical: "/about/" },
+  openGraph: { url: "/about/", title: `About | ${siteConfig.name}` },
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="About"
+        title={
+          <>
+            An ambitious company, built on <em className="text-gold-gradient">intelligence</em>.
+          </>
+        }
+        description={`${siteConfig.name} — ${siteConfig.expansion} — is a global technology company focused on artificial intelligence, agentic systems and intelligent software.`}
+      />
+
+      <section className="pb-8">
+        <div className="container-x grid gap-6 lg:grid-cols-2">
+          <Reveal className="glass rounded-3xl p-8 sm:p-12">
+            <Compass aria-hidden="true" strokeWidth={1.5} className="h-8 w-8 text-gold" />
+            <p className="eyebrow mt-8">Mission</p>
+            <p className="mt-4 font-display text-3xl leading-snug text-white sm:text-4xl">
+              To build intelligent technology that makes meaningful work simpler, faster and more trustworthy.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1} className="glass rounded-3xl p-8 sm:p-12">
+            <Globe aria-hidden="true" strokeWidth={1.5} className="h-8 w-8 text-gold" />
+            <p className="eyebrow mt-8">Vision</p>
+            <p className="mt-4 font-display text-3xl leading-snug text-white sm:text-4xl">
+              To become a respected global name in AI, known for quality, integrity and technology people rely on.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section-y">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Who we are"
+            title={<>A new company with a <em className="text-gold-gradient">long view</em>.</>}
+          />
+          <Reveal delay={0.1} className="mt-10 grid gap-8 text-base leading-relaxed text-slate-400 sm:text-lg lg:grid-cols-2 lg:gap-14">
+            <p>
+              {siteConfig.name} was founded on a simple belief: artificial intelligence will reshape how people and
+              organisations work, and the companies that shape it should do so carefully and with ambition.
+            </p>
+            <p>
+              We are at an early stage. We are researching, designing and building, and we will share products and
+              progress when they are ready, not before. What we can promise now is our direction and our standards.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section-y border-y border-white/[0.06] bg-ink-900/50">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Core principles"
+            title={<>What guides <em className="text-gold-gradient">every decision</em></>}
+          />
+          <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {principles.map((p, i) => (
+              <Reveal as="li" key={p.id} delay={i * 0.08}>
+                <FeatureCard feature={p} body="detail" />
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section-y">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Global ambition"
+            title={<>A path toward <em className="text-gold-gradient">global</em> technology leadership</>}
+            description="Our ambition is large, and our approach is patient. This is the order in which we intend to work."
+          />
+          <ol className="mt-14 grid gap-5 md:grid-cols-4">
+            {roadmapPhases.map((s, i) => (
+              <Reveal as="li" key={s.phase} delay={i * 0.08} className="relative">
+                <div className="glass h-full rounded-3xl p-7">
+                  <span className="font-mono text-xs tracking-[0.25em] text-gold">0{i + 1}</span>
+                  <h3 className="mt-5 font-display text-3xl text-white">{s.phase}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-400">{s.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <CtaSection />
+    </>
+  );
+}
