@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import { Info } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
+import { Reveal } from "@/components/Reveal";
+import { Icon } from "@/components/Icon";
+import { CtaSection } from "@/components/CtaSection";
+import { solutions } from "@/config/content";
+import { siteConfig } from "@/config/site";
+
+export const metadata: Metadata = {
+  title: "Solutions",
+  description: `${siteConfig.name} solution areas: AI tools, agentic AI, smart software, business automation and AI-powered productivity.`,
+  alternates: { canonical: "/solutions/" },
+  openGraph: { url: "/solutions/", title: `Solutions | ${siteConfig.name}` },
+};
+
+export default function SolutionsPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Solutions"
+        title={
+          <>
+            Five areas of <em className="text-gold-gradient">intelligent</em> technology.
+          </>
+        }
+        description="The directions we are building toward. Each reflects a real need, and each will be released only when it is ready."
+      />
+
+      <section className="pb-6">
+        <div className="container-x">
+          <Reveal className="glass flex items-start gap-4 rounded-2xl px-5 py-4 text-sm leading-relaxed text-slate-400">
+            <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+            <p>
+              These are solution areas under exploration and development. They are not currently available products
+              or services.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section-y !pt-14">
+        <div className="container-x space-y-6">
+          {solutions.map((s, i) => (
+            <Reveal key={s.id}>
+              <article
+                id={s.id}
+                className="glass group grid gap-8 rounded-3xl p-7 transition-colors duration-500 hover:border-gold/30 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14"
+              >
+                <div>
+                  <div className="flex items-center gap-4">
+                    <span className="grid h-14 w-14 place-items-center rounded-2xl border border-gold/25 bg-gold/[0.06] text-gold">
+                      <Icon name={s.icon} className="h-7 w-7" />
+                    </span>
+                    <span className="font-mono text-xs tracking-[0.25em] text-slate-500">0{i + 1}</span>
+                  </div>
+                  <h2 className="mt-7 font-display text-4xl text-white sm:text-5xl">{s.title}</h2>
+                  <p className="mt-4 text-lg leading-relaxed text-gold-300">{s.summary}</p>
+                </div>
+                <div className="lg:pt-2">
+                  <p className="text-base leading-relaxed text-slate-400">{s.detail}</p>
+                  <ul className="mt-7 space-y-3 border-t border-white/[0.07] pt-7">
+                    {s.points.map((p) => (
+                      <li key={p} className="flex items-start gap-3 text-sm text-slate-300">
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <CtaSection
+        title={
+          <>
+            Curious about what we&rsquo;re <em className="text-gold-gradient">building</em>?
+          </>
+        }
+        primary={{ href: "/contact/", label: "Talk to us" }}
+        secondary={{ href: "/innovation/", label: "Explore innovation" }}
+      />
+    </>
+  );
+}
