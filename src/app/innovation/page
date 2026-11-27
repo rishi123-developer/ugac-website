@@ -1,0 +1,94 @@
+import type { Metadata } from "next";
+import { Telescope } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
+import { Reveal } from "@/components/Reveal";
+import { SectionHeading } from "@/components/SectionHeading";
+import { FeatureCard } from "@/components/FeatureCard";
+import { CtaSection } from "@/components/CtaSection";
+import { emergingCapabilities, innovationAreas } from "@/config/content";
+import { siteConfig } from "@/config/site";
+
+export const metadata: Metadata = {
+  title: "Innovation",
+  description: `${siteConfig.name} innovation: future technology direction, research and development vision, intelligent systems and emerging AI capabilities.`,
+  alternates: { canonical: "/innovation/" },
+  openGraph: { url: "/innovation/", title: `Innovation | ${siteConfig.name}` },
+};
+
+export default function InnovationPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Innovation"
+        title={
+          <>
+            Designing the <em className="text-gold-gradient">future</em> of intelligent systems.
+          </>
+        }
+        description="Our research and development vision: where we are looking, what we want to understand and how we intend to turn it into dependable technology."
+      />
+
+      <section className="pb-8">
+        <div className="container-x">
+          <Reveal className="glass relative overflow-hidden rounded-3xl p-8 sm:p-14">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-glow-violet/20 blur-[100px]" />
+            <Telescope aria-hidden="true" strokeWidth={1.5} className="relative h-8 w-8 text-gold" />
+            <p className="eyebrow relative mt-8">Future direction</p>
+            <p className="relative mt-4 max-w-4xl font-display text-3xl leading-snug text-white sm:text-5xl">
+              We expect software to shift from tools people operate to collaborators people direct.
+            </p>
+            <p className="relative mt-6 max-w-2xl text-base leading-relaxed text-slate-400">
+              Our work is organised around making that shift practical: capable, supervised and safe enough to depend on.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section-y">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Research & development"
+            title={<>Four lines of <em className="text-gold-gradient">inquiry</em></>}
+            description="The questions that shape our R&D vision."
+          />
+          <ul className="mt-14 grid gap-5 sm:grid-cols-2">
+            {innovationAreas.map((a, i) => (
+              <Reveal as="li" key={a.id} delay={i * 0.07}>
+                <FeatureCard feature={a} body="detail" />
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section-y border-y border-white/[0.06] bg-ink-900/50">
+        <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <SectionHeading
+            eyebrow="Emerging capabilities"
+            title={<>Capabilities we are <em className="text-gold-gradient">watching</em></>}
+            description="Areas of AI progress we are studying closely as we plan what to build."
+          />
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {emergingCapabilities.map((c, i) => (
+              <Reveal as="li" key={c} delay={i * 0.06} className="glass flex items-start gap-3 rounded-2xl px-5 py-4 text-sm text-slate-200">
+                <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold shadow-[0_0_10px_rgba(213,189,124,0.8)]" />
+                {c}
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaSection
+        title={
+          <>
+            Interested in the <em className="text-gold-gradient">research</em> direction?
+          </>
+        }
+        description={`If you work on related problems and would like to start a conversation with ${siteConfig.name}, we would like to hear from you.`}
+        primary={{ href: "/contact/", label: "Get in touch" }}
+        secondary={{ href: "/about/", label: "About UGAC" }}
+      />
+    </>
+  );
+}
