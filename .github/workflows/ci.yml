@@ -26,3 +26,5 @@ jobs:
       - run: npm run build
       - name: Check exported homepage
         run: test -s out/index.html
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
